@@ -1,0 +1,27 @@
+import numpy as np
+import glob
+
+# Find all npy files
+files = sorted(glob.glob("output_3det/bg_triple_*.npy"))
+
+all_values_list = []
+c = 0
+
+for f in files:
+    try:
+        arr = np.load(f)
+        if arr.size > 0:
+            all_values_list.append(arr)
+        c += 1
+    except Exception as e:
+        print(f"Skipping {f}: {e}")
+
+
+# Combine everything into one array
+all_values = np.concatenate(all_values_list) if all_values_list else np.array([])
+
+print("Collected values:", all_values)
+print("Total count:", len(all_values))
+print("Files read:", c)
+
+print("max value",max(all_values))
